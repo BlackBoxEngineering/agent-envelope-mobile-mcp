@@ -1,0 +1,38 @@
+{
+  "type": "agentenvelope.mobileCoveragePlan",
+  "version": 1,
+  "planId": "android-browser-fleet-v1",
+  "dimensions": {
+    "build": [
+      { "id": "candidate-build", "riskWeight": 5, "supported": true }
+    ],
+    "deviceProfile": [
+      { "id": "android-api-35-medium", "riskWeight": 2, "supported": true },
+      { "id": "android-api-36-pixel-3a", "riskWeight": 3, "supported": true },
+      { "id": "android-api-36-small", "riskWeight": 2, "supported": true }
+    ],
+    "persona": [
+      { "id": "routine-commuter-v1", "riskWeight": 1, "supported": true },
+      { "id": "field-worker-v1", "riskWeight": 3, "supported": true },
+      { "id": "social-user-v1", "riskWeight": 2, "supported": true },
+      { "id": "low-engagement-user-v1", "riskWeight": 2, "supported": true },
+      { "id": "accessibility-slow-input-v1", "riskWeight": 4, "supported": true }
+    ],
+    "destination": [
+      { "id": "home", "riskWeight": 1, "supported": true }
+    ],
+    "network": [
+      { "id": "wifi-nominal", "riskWeight": 1, "supported": true }
+    ],
+    "vpnExit": [
+      { "id": "direct", "riskWeight": 1, "supported": true }
+    ],
+    "gnss": [
+      { "id": "lab-origin", "riskWeight": 1, "supported": true }
+    ],
+    "environment": [
+      { "id": "baseline", "riskWeight": 1, "supported": true }
+    ]
+  },
+  "riskRules": []
+}

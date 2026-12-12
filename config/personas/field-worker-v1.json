@@ -1,0 +1,20 @@
+{
+  "type": "agentenvelope.mobilePersona",
+  "version": 1,
+  "personaId": "field-worker-v1",
+  "displayName": "Field worker",
+  "activityWeights": {
+    "open_destination": 0.55,
+    "capture_state": 0.45
+  },
+  "timing": {
+    "interActionDelayMs": { "min": 15000, "max": 90000 },
+    "sessionDurationMs": { "min": 240000, "max": 900000 },
+    "maxStartLatenessMs": 300000
+  },
+  "behaviour": {
+    "typingCadenceWpm": { "min": 24, "max": 45 },
+    "correctionProbability": 0.08,
+    "interruptionProbability": 0.18
+  }
+}

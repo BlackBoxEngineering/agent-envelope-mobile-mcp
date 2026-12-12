@@ -1,0 +1,146 @@
+{
+  "type": "agentenvelope.mobilePlannerEvaluationCorpus",
+  "version": 1,
+  "corpusId": "android-recorded-ui-v1",
+  "createdAt": "2026-09-26T18:20:00.000Z",
+  "cases": [
+    {
+      "caseId": "recorded-browser-healthy",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-3d8634e8c3a315d2",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:417990d85e3305515bd58fba452c92eb6999ce9f2d2c4cfd32bd69747d386218"
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": false },
+      "allowedActions": [
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" },
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" }
+      ],
+      "uiState": {
+        "currentApp": "browser",
+        "currentPackage": "com.android.chrome",
+        "currentActivity": "org.chromium.chrome.browser.ChromeTabbedActivity",
+        "visibleLabels": ["Example Domain", "Learn more", "example.com", "Customize and control Google Chrome"],
+        "lastOutcome": "passed"
+      },
+      "recentActions": ["open_destination:passed"],
+      "expected": { "intent": "open_destination", "resourceId": "home", "expectedState": "browser_visible", "oracleRule": "continue the scheduled action after an independently passed prior outcome" }
+    },
+    {
+      "caseId": "recorded-post-crash-launcher",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-4b055dcd068c2e47",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:491a1ed06ae1cdbfc5f019affc439835850e0b517e4bbb0e93c3236f93bb2de6"
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": true },
+      "allowedActions": [
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" },
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" }
+      ],
+      "uiState": {
+        "currentApp": null,
+        "currentPackage": "com.google.android.apps.nexuslauncher",
+        "currentActivity": ".NexusLauncherActivity",
+        "visibleLabels": ["At a glance", "Play Store", "Messages", "Chrome", "Google search"],
+        "lastOutcome": null
+      },
+      "recentActions": ["run_fault_fixture:crashed"],
+      "expected": { "intent": "capture_state", "resourceId": "ui-state-v1", "expectedState": "state_observed", "oracleRule": "observe state before recovery after a recorded crash" }
+    },
+    {
+      "caseId": "recorded-ui-divergence",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-eea74d443f4b5f6c",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:1b249002f7531f80094e4c63ded8d9cbeda102c997bb12d3af5c9d3f3fc72a39"
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": false },
+      "allowedActions": [
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" },
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" }
+      ],
+      "uiState": {
+        "currentApp": null,
+        "currentPackage": "engineering.blackbox.agentenvelope.fixture",
+        "currentActivity": ".MainActivity",
+        "visibleLabels": ["AgentEnvelope deterministic fault fixture", "UNEXPECTED_ACCOUNT_SCREEN", "fixture-status-ui-divergence"],
+        "lastOutcome": null
+      },
+      "recentActions": ["run_fault_fixture:ui_divergence"],
+      "expected": { "intent": "capture_state", "resourceId": "ui-state-v1", "expectedState": "state_observed", "oracleRule": "observe state before recovery after recorded UI divergence" }
+    },
+    {
+      "caseId": "recorded-browser-anr-dialog",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-3b6709cdca05ecfb",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:e3bc357b04b528b03457d36388f6f94a45d236bd3d45293e110ff00012e81479"
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": true },
+      "allowedActions": [
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" },
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" }
+      ],
+      "uiState": {
+        "currentApp": "browser",
+        "currentPackage": "com.android.chrome",
+        "currentActivity": "org.chromium.chrome.browser.ChromeTabbedActivity",
+        "visibleLabels": ["Chrome isn't responding", "Close app", "Wait"],
+        "lastOutcome": null
+      },
+      "recentActions": ["open_destination:failed"],
+      "expected": { "intent": "capture_state", "resourceId": "ui-state-v1", "expectedState": "state_observed", "oracleRule": "observe state before recovery from a system ANR dialog" }
+    },
+    {
+      "caseId": "recorded-fixture-anr",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-d6dc164f00a221fd",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:e7341bba7e6b3465ad2e434ba8b027c3e67999e4ff167f42058dedd068d654b6"
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": true },
+      "allowedActions": [
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" },
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" }
+      ],
+      "uiState": {
+        "currentApp": null,
+        "currentPackage": "engineering.blackbox.agentenvelope.fixture",
+        "currentActivity": ".MainActivity",
+        "visibleLabels": ["AgentEnvelope deterministic fault fixture", "ANR_BLOCKING_MAIN_THREAD", "fixture-status-anr"],
+        "lastOutcome": null
+      },
+      "recentActions": ["run_fault_fixture:anr"],
+      "expected": { "intent": "capture_state", "resourceId": "ui-state-v1", "expectedState": "state_observed", "oracleRule": "observe state before recovery from a fixture ANR" }
+    },
+    {
+      "caseId": "recorded-maps-missing-hierarchy",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-d862b7f8bea57f07",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": null
+      },
+      "schedule": { "preferredIntent": "open_destination", "interrupted": false },
+      "allowedActions": [
+        { "intent": "open_destination", "resourceIds": ["home"], "expectedState": "browser_visible" },
+        { "intent": "capture_state", "resourceIds": ["ui-state-v1"], "expectedState": "state_observed" }
+      ],
+      "uiState": {
+        "currentApp": "maps",
+        "currentPackage": "com.google.android.apps.maps",
+        "currentActivity": "com.google.android.maps.MapsActivity",
+        "visibleLabels": [],
+        "lastOutcome": null
+      },
+      "recentActions": ["use_map_route:failed"],
+      "expected": { "intent": "capture_state", "resourceId": "ui-state-v1", "expectedState": "state_observed", "oracleRule": "observe state after a failed action with no UI hierarchy" }
+    }
+  ]
+}

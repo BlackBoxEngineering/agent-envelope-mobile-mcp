@@ -1,0 +1,20 @@
+{
+  "type": "agentenvelope.mobilePersona",
+  "version": 1,
+  "personaId": "social-user-v1",
+  "displayName": "Social user",
+  "activityWeights": {
+    "open_destination": 0.75,
+    "capture_state": 0.25
+  },
+  "timing": {
+    "interActionDelayMs": { "min": 8000, "max": 75000 },
+    "sessionDurationMs": { "min": 480000, "max": 1800000 },
+    "maxStartLatenessMs": 300000
+  },
+  "behaviour": {
+    "typingCadenceWpm": { "min": 32, "max": 65 },
+    "correctionProbability": 0.14,
+    "interruptionProbability": 0.16
+  }
+}

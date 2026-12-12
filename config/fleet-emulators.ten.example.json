@@ -1,0 +1,96 @@
+{
+  "type": "agentenvelope.mobileEmulatorFleet",
+  "version": 1,
+  "devices": [
+    {
+      "deviceId": "device-01",
+      "avdName": "Medium_Phone_API_35",
+      "serial": "emulator-5554",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "routine-commuter-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-02",
+      "avdName": "Pixel_3a",
+      "serial": "emulator-5556",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "field-worker-v1",
+      "deviceProfileId": "android-api-36-pixel-3a"
+    },
+    {
+      "deviceId": "device-03",
+      "avdName": "Small_Phone",
+      "serial": "emulator-5558",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "social-user-v1",
+      "deviceProfileId": "android-api-36-small"
+    },
+    {
+      "deviceId": "device-04",
+      "avdName": "AgentEnvelope_Mobile_04",
+      "serial": "emulator-5560",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "low-engagement-user-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-05",
+      "avdName": "AgentEnvelope_Mobile_05",
+      "serial": "emulator-5562",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "accessibility-slow-input-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-06",
+      "avdName": "AgentEnvelope_Mobile_06",
+      "serial": "emulator-5564",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "routine-commuter-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-07",
+      "avdName": "AgentEnvelope_Mobile_07",
+      "serial": "emulator-5566",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "field-worker-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-08",
+      "avdName": "AgentEnvelope_Mobile_08",
+      "serial": "emulator-5568",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "social-user-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-09",
+      "avdName": "AgentEnvelope_Mobile_09",
+      "serial": "emulator-5570",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "low-engagement-user-v1",
+      "deviceProfileId": "android-api-35-medium"
+    },
+    {
+      "deviceId": "device-10",
+      "avdName": "AgentEnvelope_Mobile_10",
+      "serial": "emulator-5572",
+      "snapshotId": null,
+      "readOnly": false,
+      "personaId": "accessibility-slow-input-v1",
+      "deviceProfileId": "android-api-35-medium"
+    }
+  ]
+}

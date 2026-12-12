@@ -1,0 +1,20 @@
+{
+  "type": "agentenvelope.mobilePersona",
+  "version": 1,
+  "personaId": "routine-commuter-v1",
+  "displayName": "Routine commuter",
+  "activityWeights": {
+    "open_destination": 0.8,
+    "capture_state": 0.2
+  },
+  "timing": {
+    "interActionDelayMs": { "min": 20000, "max": 120000 },
+    "sessionDurationMs": { "min": 300000, "max": 1200000 },
+    "maxStartLatenessMs": 300000
+  },
+  "behaviour": {
+    "typingCadenceWpm": { "min": 28, "max": 52 },
+    "correctionProbability": 0.05,
+    "interruptionProbability": 0.08
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "agentenvelope.mobilePersona",
+  "version": 1,
+  "personaId": "accessibility-slow-input-v1",
+  "displayName": "Accessibility and slow input",
+  "activityWeights": {
+    "open_destination": 0.65,
+    "capture_state": 0.35
+  },
+  "timing": {
+    "interActionDelayMs": { "min": 60000, "max": 240000 },
+    "sessionDurationMs": { "min": 420000, "max": 1500000 },
+    "maxStartLatenessMs": 300000
+  },
+  "behaviour": {
+    "typingCadenceWpm": { "min": 10, "max": 24 },
+    "correctionProbability": 0.12,
+    "interruptionProbability": 0.06
+  }
+}

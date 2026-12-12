@@ -1,0 +1,10 @@
+{
+  "wifi-nominal": {
+    "transport": "wifi",
+    "ssid": "AndroidWifi",
+    "provisioning": "existing",
+    "security": "open",
+    "reachabilityHost": "10.0.2.2",
+    "connectionTimeoutMs": 20000
+  }
+}

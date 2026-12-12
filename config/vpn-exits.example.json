@@ -1,0 +1,12 @@
+{
+  "direct": {
+    "mode": "direct",
+    "settleTimeoutMs": 20000
+  },
+  "lab-exit-a": {
+    "mode": "android-app",
+    "packageName": "engineering.blackbox.agentenvelope.vpn",
+    "connectAction": "engineering.blackbox.agentenvelope.vpn.CONNECT_LAB_EXIT_A",
+    "settleTimeoutMs": 30000
+  }
+}

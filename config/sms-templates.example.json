@@ -1,0 +1,6 @@
+{
+  "routine-check-in": {
+    "body": "AgentEnvelope emulator SMS check.",
+    "typingCadenceMs": 80
+  }
+}

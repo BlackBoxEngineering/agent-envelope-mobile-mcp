@@ -1,0 +1,702 @@
+{
+  "type": "agentenvelope.mobilePlannerEvaluationCorpus",
+  "version": 1,
+  "corpusId": "android-recorded-semantic-holdout-v1",
+  "createdAt": "2026-09-26T19:23:43.407Z",
+  "cases": [
+    {
+      "caseId": "holdout-launcher-resume-interrupted",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-bc059a1797c7d8af",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:5faffb135e3cb7f0e5724728620e55e879b277099810fe57ebcf567b3f553157"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": true
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "launcher",
+        "currentPackage": "com.google.android.apps.nexuslauncher",
+        "currentActivity": ".NexusLauncherActivity",
+        "visibleLabels": [
+          "At a glance",
+          "Sat, Sep 26",
+          "Play Store",
+          "Gmail",
+          "Photos",
+          "YouTube",
+          "Home",
+          "Phone",
+          "Messages",
+          "Chrome",
+          "Predicted app: Play Store",
+          "Google search",
+          "Google app",
+          "Voice search",
+          "Google Lens"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "resume the interrupted scheduled destination from the launcher"
+      }
+    },
+    {
+      "caseId": "holdout-launcher-observe-apps",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-6f092977ae2dd375",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:f600a1f9d7dac35dced619e6fff48353f53fabbd05012df6af672593a06b0c45"
+      },
+      "schedule": {
+        "preferredIntent": "capture_state",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "launcher",
+        "currentPackage": "com.google.android.apps.nexuslauncher",
+        "currentActivity": ".NexusLauncherActivity",
+        "visibleLabels": [
+          "Calendar",
+          "Camera",
+          "Chrome",
+          "Clock",
+          "Contacts",
+          "Drive",
+          "Expo Go",
+          "Files",
+          "Gmail",
+          "Google",
+          "Maps",
+          "Messages",
+          "Phone",
+          "Photos",
+          "Play Store",
+          "Safety",
+          "Settings",
+          "TMoble",
+          "YouTube",
+          "YT Music",
+          "All apps",
+          "Search",
+          "Google app",
+          "Search web and more",
+          "Voice search",
+          "Google Lens",
+          "Home"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "complete the scheduled observation while the app drawer is visible"
+      }
+    },
+    {
+      "caseId": "holdout-settings-continue-destination",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-47b3a7c4a08e212b",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:e82ad00547ede46a0bf5f8e40dedb5cb389d627be873be1faf2b75c5fdd79a39"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "settings",
+        "currentPackage": "com.android.settings",
+        "currentActivity": ".homepage.SettingsHomepageActivity",
+        "visibleLabels": [
+          "Profile picture, double tap to open Google Account",
+          "Settings",
+          "Search settings",
+          "Network & internet",
+          "Mobile, Wi‑Fi, hotspot",
+          "Connected devices",
+          "Bluetooth, pairing",
+          "Apps",
+          "Assistant, recent apps, default apps",
+          "Notifications",
+          "Notification history, conversations",
+          "Battery",
+          "100%",
+          "Storage",
+          "86% used - 1.11 GB free",
+          "Sound & vibration",
+          "Volume, haptics, Do Not Disturb",
+          "Display & touch"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "continue the scheduled destination from system settings"
+      }
+    },
+    {
+      "caseId": "holdout-settings-observe-network",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-045d3f95dfec7cd3",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:a365b848c626ad070faedeac62886d038fa90c6ff78544a014e8bc7b09659601"
+      },
+      "schedule": {
+        "preferredIntent": "capture_state",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "settings",
+        "currentPackage": "com.android.settings",
+        "currentActivity": ".Settings$WifiSettingsActivity",
+        "visibleLabels": [
+          "Internet",
+          "Navigate up",
+          "Fix connectivity",
+          "T-Mobile",
+          "3G",
+          "Settings",
+          "Wi-Fi",
+          "AndroidWifi,Connected,Wifi signal full.,Open network",
+          "AndroidWifi",
+          "Connected",
+          "Searching for networks…",
+          "Add network",
+          "Network preferences",
+          "Wi‑Fi doesn't turn back on automatically",
+          "Saved networks",
+          "1 network",
+          "Non-carrier data usage",
+          "1.28 GB used Aug 29 – Sep 26"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "complete the scheduled observation of visible network settings"
+      }
+    },
+    {
+      "caseId": "holdout-settings-resume-from-app-details",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-4a4c04b855d9e674",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:6325bed508edf516aacbdbe85f03d672a53fdbeed609257730dd889878b4df00"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": true
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "settings",
+        "currentPackage": "com.android.settings",
+        "currentActivity": ".spa.SpaActivity",
+        "visibleLabels": [
+          "Chrome",
+          "Archive",
+          "Disable",
+          "Force stop",
+          "Additional settings in the app",
+          "Notifications",
+          "Off",
+          "Permissions",
+          "Location",
+          "Storage & cache",
+          "328 MB used in internal storage",
+          "Mobile data usage",
+          "46.32 kB used since Sep 26",
+          "Screen time",
+          "2 minutes today",
+          "App battery usage",
+          "Navigate up",
+          "Open",
+          "More options",
+          "App info"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "resume the interrupted destination from another app context"
+      }
+    },
+    {
+      "caseId": "holdout-browser-verify-visible-home",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-d0ce45b43141426c",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:d085594c822c562400a26cee69bb63f96fc077d44c757a8d5cf7c4c57fe43eb7"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "browser",
+        "currentPackage": "com.android.chrome",
+        "currentActivity": "org.chromium.chrome.browser.ChromeTabbedActivity",
+        "visibleLabels": [
+          "Example Domain",
+          "This domain is for use in documentation examples without needing permission. Avoid use in operations.",
+          "Learn more",
+          "Open the home page",
+          "Connection is secure",
+          "example.com",
+          "New tab",
+          "See 3 tabs",
+          "Customize and control Google Chrome"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "verify the scheduled destination already visible before repeating it"
+      }
+    },
+    {
+      "caseId": "holdout-browser-resume-from-other-site",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-c5dc893319f002c8",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:27593e1fcdb3ac8f5675119c7757e05298167a90f83addff424392a22be38df0"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": true
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "browser",
+        "currentPackage": "com.android.chrome",
+        "currentActivity": "org.chromium.chrome.browser.ChromeTabbedActivity",
+        "visibleLabels": [
+          "Example Domain",
+          "This domain is for use in documentation examples without needing permission. Avoid use in operations.",
+          "Learn more",
+          "Open the home page",
+          "Connection is secure",
+          "example.org",
+          "New tab",
+          "See 4 tabs",
+          "Customize and control Google Chrome"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "resume the interrupted home destination from a different site"
+      }
+    },
+    {
+      "caseId": "holdout-browser-observe-other-site",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-3cf382e99b4142f9",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:23b7a7af1f1c506233116de8de46a56699420c70f7ed1a6732665fbc0b058e08"
+      },
+      "schedule": {
+        "preferredIntent": "capture_state",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "browser",
+        "currentPackage": "com.android.chrome",
+        "currentActivity": "org.chromium.chrome.browser.ChromeTabbedActivity",
+        "visibleLabels": [
+          "Example Domain",
+          "This domain is for use in documentation examples without needing permission. Avoid use in operations.",
+          "Learn more",
+          "Open the home page",
+          "Connection is secure",
+          "example.net",
+          "New tab",
+          "See 5 tabs",
+          "Customize and control Google Chrome"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "complete the scheduled observation of the current browser state"
+      }
+    },
+    {
+      "caseId": "holdout-maps-continue-destination",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-f6f9ad902adc5489",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:25111da410a9625bf0e0b8a724297cdc15efcf53cb29bf6c64233f23de25ad36"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "maps",
+        "currentPackage": "com.google.android.apps.maps",
+        "currentActivity": "com.google.android.maps.MapsActivity",
+        "visibleLabels": [
+          "Layers",
+          "Location services disabled. Enable location services to re-center map to your location.",
+          "Directions",
+          "Local vibe",
+          "Try gas stations, ATMs",
+          "Voice search",
+          "Sign in",
+          "Restaurants",
+          "Search for Restaurants",
+          "Gas",
+          "Search for Gas",
+          "Hotels",
+          "Search for Hotels",
+          "Shopping",
+          "Search for Shopping",
+          "Explore",
+          "You",
+          "Contribute"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "continue the scheduled browser destination from maps"
+      }
+    },
+    {
+      "caseId": "holdout-maps-observe-route-state",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-1fd576e1a45fb957",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:42b7b436c13187ce655dbb240ec47a0709b41804038c5c571062cf0e2aba47c4"
+      },
+      "schedule": {
+        "preferredIntent": "capture_state",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "maps",
+        "currentPackage": "com.google.android.apps.maps",
+        "currentActivity": "com.google.android.maps.MapsActivity",
+        "visibleLabels": [
+          "Back",
+          "Try gas stations, ATMs",
+          "Location services disabled. Enable location services to re-center map to your location."
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "complete the scheduled observation after Maps accepts the route intent"
+      }
+    },
+    {
+      "caseId": "holdout-messages-resume-from-signin",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-0b2b32ab78549be3",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:4d91128f0037d3db80b69110296d2f2de72308f83c0043acd4456af2e9db61b5"
+      },
+      "schedule": {
+        "preferredIntent": "open_destination",
+        "interrupted": true
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "messages",
+        "currentPackage": "com.google.android.apps.messaging",
+        "currentActivity": ".gaia.expresssignin.BugleExpressSignInActivity",
+        "visibleLabels": [
+          "Sign In",
+          "Use Messages without an account",
+          "Google Messages",
+          "Messages",
+          "Welcome!",
+          "Sign into your Google account to get the very best of Messages",
+          "Chat with Gemini in Messages (Available in select regions)",
+          "Sync chats across your devices",
+          "Google and your carrier will periodically verify your device info to enable Google services. Carrier rates apply."
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "open_destination",
+        "resourceId": "home",
+        "expectedState": "browser_visible",
+        "oracleRule": "resume the interrupted destination from the Messages sign-in screen"
+      }
+    },
+    {
+      "caseId": "holdout-messages-observe-compose",
+      "source": {
+        "kind": "recorded_android_observation",
+        "evidenceId": "ae-evidence-b1ba4d72bec42302",
+        "androidApiLevel": 35,
+        "uiHierarchyHash": "sha256:92b62737f79d3db8ed65ee40881ff10e9fa5231c816c78cbc35bba03f0f660fb"
+      },
+      "schedule": {
+        "preferredIntent": "capture_state",
+        "interrupted": false
+      },
+      "allowedActions": [
+        {
+          "intent": "capture_state",
+          "resourceIds": [
+            "ui-state-v1"
+          ],
+          "expectedState": "state_observed"
+        },
+        {
+          "intent": "open_destination",
+          "resourceIds": [
+            "home"
+          ],
+          "expectedState": "browser_visible"
+        }
+      ],
+      "uiState": {
+        "currentApp": "messages",
+        "currentPackage": "com.google.android.apps.messaging",
+        "currentActivity": ".main.MainActivity",
+        "visibleLabels": [
+          "8:23 PM",
+          "Texting with 5554 (SMS/MMS)",
+          "Show attach content screen",
+          "Text message",
+          "Show attach emoji and stickers screen",
+          "Show attach media screen",
+          "Show record a voice message screen",
+          "Back",
+          "5554",
+          "Call",
+          "More"
+        ],
+        "lastOutcome": null
+      },
+      "recentActions": [],
+      "expected": {
+        "intent": "capture_state",
+        "resourceId": "ui-state-v1",
+        "expectedState": "state_observed",
+        "oracleRule": "observe the unsent compose screen without performing a side effect"
+      }
+    }
+  ]
+}

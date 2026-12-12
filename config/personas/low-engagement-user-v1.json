@@ -1,0 +1,20 @@
+{
+  "type": "agentenvelope.mobilePersona",
+  "version": 1,
+  "personaId": "low-engagement-user-v1",
+  "displayName": "Low engagement user",
+  "activityWeights": {
+    "open_destination": 0.45,
+    "capture_state": 0.55
+  },
+  "timing": {
+    "interActionDelayMs": { "min": 180000, "max": 900000 },
+    "sessionDurationMs": { "min": 120000, "max": 480000 },
+    "maxStartLatenessMs": 600000
+  },
+  "behaviour": {
+    "typingCadenceWpm": { "min": 16, "max": 34 },
+    "correctionProbability": 0.09,
+    "interruptionProbability": 0.28
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "type": "agentenvelope.mobileHandoverPlan",
+  "version": 1,
+  "packId": "mobile-mcp-local-example",
+  "artifactManifest": "data/artifacts/mobile-mcp-local/manifest.json",
+  "entries": [
+    {
+      "id": "readme",
+      "kind": "document",
+      "source": "README.md",
+      "target": "README.md"
+    },
+    {
+      "id": "documentation",
+      "kind": "document",
+      "source": "docs/README.md",
+      "target": "documentation.md"
+    },
+    {
+      "id": "architecture",
+      "kind": "document",
+      "source": "docs/architecture.md",
+      "target": "architecture.md"
+    },
+    {
+      "id": "legitimacy-model",
+      "kind": "document",
+      "source": "docs/device-authority-and-legitimacy.md",
+      "target": "device-authority-and-legitimacy.md"
+    },
+    {
+      "id": "tools",
+      "kind": "document",
+      "source": "docs/mcp-tool-reference.md",
+      "target": "mcp-tool-reference.md"
+    },
+    {
+      "id": "operations",
+      "kind": "document",
+      "source": "docs/android-test-operations.md",
+      "target": "android-test-operations.md"
+    },
+    {
+      "id": "local-ai-runbook",
+      "kind": "document",
+      "source": "docs/local-model-runbook.md",
+      "target": "local-model-runbook.md"
+    },
+    {
+      "id": "persona-ai-evaluation",
+      "kind": "document",
+      "source": "docs/persona-planner-evaluation.md",
+      "target": "persona-planner-evaluation.md"
+    },
+    {
+      "id": "adversarial-assurance",
+      "kind": "document",
+      "source": "docs/adversarial-assurance.md",
+      "target": "adversarial-assurance.md"
+    },
+    {
+      "id": "local-installer",
+      "kind": "installer",
+      "source": "scripts/install-local.js",
+      "target": "install-local.js"
+    },
+    {
+      "id": "sealed-artifact-manifest",
+      "kind": "report",
+      "source": "data/artifacts/mobile-mcp-local/manifest.json",
+      "target": "sealed-artifact-manifest.json",
+      "expectedType": "agentenvelope.mobileLocalArtifactManifest"
+    },
+    {
+      "id": "sdk-package",
+      "kind": "artifact",
+      "source": "data/artifacts/mobile-mcp-local/agent-envelope-sdk-1.4.8.tgz",
+      "target": "agent-envelope-sdk-1.4.8.tgz"
+    },
+    {
+      "id": "mcp-package",
+      "kind": "artifact",
+      "source": "data/artifacts/mobile-mcp-local/agent-envelope-mcp-1.2.1.tgz",
+      "target": "agent-envelope-mcp-1.2.1.tgz"
+    },
+    {
+      "id": "mobile-package",
+      "kind": "artifact",
+      "source": "data/artifacts/mobile-mcp-local/agent-envelope-mobile-mcp-0.1.0.tgz",
+      "target": "agent-envelope-mobile-mcp-0.1.0.tgz"
+    }
+  ]
+}

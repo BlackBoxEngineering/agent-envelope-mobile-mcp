@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+coverage/
+data/
+dist/
+digest/
+tests/
+docs/*.pdf
+*.log
+*.tgz
+.DS_Store

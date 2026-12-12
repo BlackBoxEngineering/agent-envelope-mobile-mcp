@@ -1,0 +1,66 @@
+{
+  "type": "agentenvelope.mobileCoveragePlan",
+  "version": 1,
+  "planId": "android-browser-v1",
+  "dimensions": {
+    "build": [
+      { "id": "candidate-build", "riskWeight": 5, "supported": true }
+    ],
+    "deviceProfile": [
+      { "id": "android-api-35-medium", "riskWeight": 2, "supported": true }
+    ],
+    "persona": [
+      { "id": "routine-commuter-v1", "riskWeight": 1, "supported": true },
+      { "id": "field-worker-v1", "riskWeight": 3, "supported": true },
+      { "id": "social-user-v1", "riskWeight": 2, "supported": true },
+      { "id": "low-engagement-user-v1", "riskWeight": 2, "supported": true },
+      { "id": "accessibility-slow-input-v1", "riskWeight": 4, "supported": true }
+    ],
+    "destination": [
+      { "id": "home", "riskWeight": 1, "supported": true }
+    ],
+    "network": [
+      { "id": "wifi-nominal", "riskWeight": 1, "supported": true },
+      { "id": "wifi-degraded", "riskWeight": 4, "supported": false }
+    ],
+    "vpnExit": [
+      { "id": "direct", "riskWeight": 1, "supported": true },
+      { "id": "lab-exit-a", "riskWeight": 3, "supported": false }
+    ],
+    "gnss": [
+      { "id": "lab-origin", "riskWeight": 1, "supported": true },
+      { "id": "route-a", "riskWeight": 3, "supported": false }
+    ],
+    "environment": [
+      { "id": "baseline", "riskWeight": 1, "supported": true },
+      { "id": "interruption-heavy", "riskWeight": 3, "supported": false }
+    ]
+  },
+  "riskRules": [
+    {
+      "ruleId": "field-degraded-network",
+      "when": { "persona": "field-worker-v1", "network": "wifi-degraded" },
+      "addWeight": 4
+    },
+    {
+      "ruleId": "accessibility-interruptions",
+      "when": { "persona": "accessibility-slow-input-v1", "environment": "interruption-heavy" },
+      "addWeight": 5
+    },
+    {
+      "ruleId": "social-interruptions",
+      "when": { "persona": "social-user-v1", "environment": "interruption-heavy" },
+      "addWeight": 4
+    },
+    {
+      "ruleId": "low-engagement-degraded-network",
+      "when": { "persona": "low-engagement-user-v1", "network": "wifi-degraded" },
+      "addWeight": 2
+    },
+    {
+      "ruleId": "vpn-route-change",
+      "when": { "vpnExit": "lab-exit-a", "gnss": "route-a" },
+      "addWeight": 3
+    }
+  ]
+}
