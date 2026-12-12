@@ -74,14 +74,14 @@
     {
       "id": "sdk-package",
       "kind": "artifact",
-      "source": "data/artifacts/mobile-mcp-local/agent-envelope-sdk-1.4.8.tgz",
-      "target": "agent-envelope-sdk-1.4.8.tgz"
+      "source": "data/artifacts/mobile-mcp-local/agent-envelope-sdk-1.4.9.tgz",
+      "target": "agent-envelope-sdk-1.4.9.tgz"
     },
     {
       "id": "mcp-package",
       "kind": "artifact",
-      "source": "data/artifacts/mobile-mcp-local/agent-envelope-mcp-1.2.1.tgz",
-      "target": "agent-envelope-mcp-1.2.1.tgz"
+      "source": "data/artifacts/mobile-mcp-local/agent-envelope-mcp-1.2.2.tgz",
+      "target": "agent-envelope-mcp-1.2.2.tgz"
     },
     {
       "id": "mobile-package",

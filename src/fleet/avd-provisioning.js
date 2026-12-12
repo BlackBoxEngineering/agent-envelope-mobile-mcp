@@ -1,7 +1,7 @@
 import { execFile, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
+import { isAbsolute, relative, resolve, win32 } from 'node:path';
 import { promisify } from 'node:util';
 
 import { validateEmulatorFleetConfig } from './emulator-fleet-config.js';
@@ -126,10 +126,10 @@ export function planFleetAvdProvisioning({ fleetConfig, source, installedAvds, t
 export function resolveAvdManagerInvocation(file, args, { platform = process.platform, javaHome = process.env.JAVA_HOME } = {}) {
   if (typeof file !== 'string' || !file.trim()) throw new Error('avdmanager path is required');
   if (!Array.isArray(args) || args.some((value) => typeof value !== 'string')) throw new Error('avdmanager arguments are invalid');
-  if (platform !== 'win32' || !['.bat', '.cmd'].includes(extname(file).toLowerCase())) return { file, args };
-  const toolRoot = resolve(dirname(file), '..');
-  const classpath = join(toolRoot, 'lib', 'avdmanager-classpath.jar');
-  const javaPath = javaHome?.trim() ? join(javaHome, 'bin', 'java.exe') : 'java';
+  if (platform !== 'win32' || !['.bat', '.cmd'].includes(win32.extname(file).toLowerCase())) return { file, args };
+  const toolRoot = win32.resolve(win32.dirname(file), '..');
+  const classpath = win32.join(toolRoot, 'lib', 'avdmanager-classpath.jar');
+  const javaPath = javaHome?.trim() ? win32.join(javaHome, 'bin', 'java.exe') : 'java';
   return {
     file: javaPath,
     args: [

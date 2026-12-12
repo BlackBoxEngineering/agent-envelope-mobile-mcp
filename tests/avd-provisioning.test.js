@@ -64,7 +64,7 @@ test('Windows avdmanager batches are invoked through Java without a command shel
   assert.equal(invocation.file, 'C:\\Java\\bin\\java.exe');
   assert.equal(invocation.args.includes('com.android.sdklib.tool.AvdManagerCli'), true);
   assert.deepEqual(invocation.args.slice(-4), ['create', 'avd', '--name', 'AgentEnvelope_Mobile_04']);
-  assert.match(invocation.requiredClasspath, /avdmanager-classpath\.jar$/u);
+  assert.equal(invocation.requiredClasspath, 'C:\\Android SDK\\cmdline-tools\\latest\\lib\\avdmanager-classpath.jar');
 });
 
 test('source AVD metadata derives a bounded avdmanager package without shell text', () => {
